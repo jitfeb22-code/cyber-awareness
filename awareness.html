@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stay Cyber Safe!</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="matrix-bg"></canvas>
+
+  <div class="page-container">
+    <header class="game-header">
+      <a href="index.html" class="back-link">← Home</a>
+      <h1 class="page-title">🛡️ Stay Cyber Safe!</h1>
+    </header>
+
+    <!-- Results Summary -->
+    <section class="results-summary">
+      <h2 class="section-title">📊 Your Results</h2>
+      <div class="results-cards">
+        <div class="result-card">
+          <div class="result-icon">🖼️</div>
+          <h3>Image Game</h3>
+          <div class="result-score">
+            <span id="game-score-display">0</span> / <span id="game-total-display">5</span>
+          </div>
+          <p id="game-verdict" class="result-verdict"></p>
+        </div>
+        <div class="result-card">
+          <div class="result-icon">❓</div>
+          <h3>Cyber Quiz</h3>
+          <div class="result-score">
+            <span id="quiz-score-display">0</span> / <span id="quiz-total-display">5</span>
+          </div>
+          <p id="quiz-verdict" class="result-verdict"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awareness Tips -->
+    <section class="awareness-section">
+      <h2 class="section-title">⚠️ Cyber Security Awareness Tips</h2>
+      
+      <div class="tips-grid">
+        <div class="tip-card warning">
+          <div class="tip-icon">🔗</div>
+          <h3>Don't Click Unknown Links</h3>
+          <p>Never click on suspicious links in emails, messages, or social media. They could lead to phishing sites that steal your personal data. Always verify the sender and hover over links to check the actual URL before clicking.</p>
+        </div>
+
+        <div class="tip-card danger">
+          <div class="tip-icon">🤖</div>
+          <h3>Beware of Deepfakes</h3>
+          <p>AI can now create incredibly realistic fake images, videos, and audio. Always verify information from multiple trusted sources. If something seems too shocking or unbelievable, it might be AI-generated content designed to mislead you.</p>
+        </div>
+
+        <div class="tip-card info">
+          <div class="tip-icon">🔒</div>
+          <h3>Use Strong Passwords</h3>
+          <p>Create unique, strong passwords for every account. Use a mix of uppercase, lowercase, numbers, and symbols. Consider using a password manager. Never share your passwords with anyone, and enable two-factor authentication wherever possible.</p>
+        </div>
+
+        <div class="tip-card warning">
+          <div class="tip-icon">📧</div>
+          <h3>Spot Phishing Emails</h3>
+          <p>Phishing emails often create urgency ("Your account will be deleted!"), have spelling errors, and ask for personal information. Legitimate companies never ask for passwords via email. When in doubt, contact the company directly.</p>
+        </div>
+
+        <div class="tip-card danger">
+          <div class="tip-icon">📱</div>
+          <h3>Protect Your Social Media</h3>
+          <p>Set your profiles to private. Don't share personal details like your address, phone number, or school name publicly. Be cautious about friend requests from strangers — they could be fake accounts trying to gather your information.</p>
+        </div>
+
+        <div class="tip-card info">
+          <div class="tip-icon">🛡️</div>
+          <h3>Keep Software Updated</h3>
+          <p>Always update your operating system, apps, and antivirus software. Updates fix security vulnerabilities that hackers exploit. Enable automatic updates so you're always protected with the latest security patches.</p>
+        </div>
+
+        <div class="tip-card warning">
+          <div class="tip-icon">📶</div>
+          <h3>Be Careful on Public Wi-Fi</h3>
+          <p>Public Wi-Fi networks are not secure. Avoid logging into bank accounts or entering passwords on public Wi-Fi. Use a VPN if you must connect to public networks. Hackers can intercept your data on unsecured connections.</p>
+        </div>
+
+        <div class="tip-card danger">
+          <div class="tip-icon">🎭</div>
+          <h3>Social Engineering Attacks</h3>
+          <p>Scammers manipulate people into revealing confidential information by pretending to be trusted figures. Never give out personal details over phone or chat to unverified callers. Verify their identity through official channels first.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Big Warning Banner -->
+    <section class="warning-banner">
+      <div class="warning-content">
+        <h2>🚨 REMEMBER</h2>
+        <p class="warning-text">
+          <strong>Think before you click.</strong> If something looks too good to be true, it probably is.
+          Stay alert, stay safe, and always verify before you trust!
+        </p>
+      </div>
+    </section>
+
+    <!-- Feedback Form -->
+    <section class="feedback-section">
+      <h2 class="section-title">💬 Share Your Feedback</h2>
+      <form class="feedback-form" id="feedback-form">
+        <div class="form-group">
+          <label for="visitor-name">Your Name (optional)</label>
+          <input type="text" id="visitor-name" placeholder="Enter your name..." class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Rate this experience</label>
+          <div class="star-rating" id="star-rating">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="feedback-text">Your Feedback</label>
+          <textarea id="feedback-text" placeholder="What did you learn? Any suggestions?" class="form-input" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-glow">Submit Feedback 🚀</button>
+      </form>
+      <div class="submit-success" id="submit-success" style="display:none;">
+        <div class="success-icon">✅</div>
+        <h3>Thank you for your feedback!</h3>
+        <p>Your response has been recorded.</p>
+        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <p>Made with 💚 by the <strong>Awareness Club</strong> — Satish Chandra Memorial School, Chakdaha</p>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/data-store.js"></script>
+  <script src="js/google-sheets.js"></script>
+  <script>
+    // ─── Load scores from sessionStorage ─────────────────────────
+    const gameScore = parseInt(sessionStorage.getItem('gameScore') || '0');
+    const quizScore = parseInt(sessionStorage.getItem('quizScore') || '0');
+    const totalRounds = parseInt(sessionStorage.getItem('totalRounds') || '5');
+    const totalQuestions = parseInt(sessionStorage.getItem('totalQuestions') || '5');
+
+    document.getElementById('game-score-display').textContent = gameScore;
+    document.getElementById('game-total-display').textContent = totalRounds;
+    document.getElementById('quiz-score-display').textContent = quizScore;
+    document.getElementById('quiz-total-display').textContent = totalQuestions;
+
+    // Verdicts
+    const gamePercent = (gameScore / totalRounds) * 100;
+    const quizPercent = (quizScore / totalQuestions) * 100;
+    
+    document.getElementById('game-verdict').textContent = 
+      gamePercent >= 80 ? '🎉 Eagle Eye!' : gamePercent >= 60 ? '👍 Good job!' : gamePercent >= 40 ? '😐 Keep practicing!' : '😬 AI fooled you!';
+    document.getElementById('quiz-verdict').textContent = 
+      quizPercent >= 80 ? '🎉 Cyber Expert!' : quizPercent >= 60 ? '👍 Well informed!' : quizPercent >= 40 ? '😐 Room to improve' : '😬 Read the tips below!';
+
+    // ─── Star Rating ─────────────────────────────────────────────
+    let selectedRating = 0;
+    document.querySelectorAll('.star').forEach(star => {
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.dataset.value);
+        document.querySelectorAll('.star').forEach((s, i) => {
+          s.classList.toggle('active', i < selectedRating);
+        });
+      });
+      star.addEventListener('mouseenter', () => {
+        const val = parseInt(star.dataset.value);
+        document.querySelectorAll('.star').forEach((s, i) => {
+          s.classList.toggle('hover', i < val);
+        });
+      });
+      star.addEventListener('mouseleave', () => {
+        document.querySelectorAll('.star').forEach(s => s.classList.remove('hover'));
+      });
+    });
+
+    // ─── Submit Feedback ─────────────────────────────────────────
+    document.getElementById('feedback-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const entry = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        visitorName: document.getElementById('visitor-name').value.trim() || 'Anonymous',
+        gameScore,
+        quizScore,
+        totalRounds,
+        totalQuestions,
+        feedback: document.getElementById('feedback-text').value.trim(),
+        rating: selectedRating,
+        timestamp: new Date().toISOString()
+      };
+
+      DataStore.addEntry(entry);
+      
+      // Also send to Google Sheets (if configured)
+      GoogleSheets.sendToSheet(entry);
+
+      document.getElementById('feedback-form').style.display = 'none';
+      document.getElementById('submit-success').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real or Fake? | The Game</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="matrix-bg"></canvas>
+
+  <div class="page-container">
+    <header class="game-header">
+      <a href="index.html" class="back-link">← Back</a>
+      <h1 class="page-title">🖼️ Real or Fake?</h1>
+      <div class="score-display">
+        Score: <span id="current-score">0</span> / <span id="total-rounds">5</span>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+      <span class="progress-text" id="progress-text">Round 1 of 5</span>
+    </div>
+
+    <!-- Game Area -->
+    <main class="game-area" id="game-area">
+      <h2 class="game-instruction" id="game-instruction">Which image is <span class="highlight-cyan">REAL</span>?</h2>
+      
+      <div class="images-container" id="images-container">
+        <div class="image-card" id="image-a" onclick="selectImage('A')">
+          <div class="image-placeholder" id="placeholder-a">
+            <span class="image-label">A</span>
+          </div>
+          <span class="image-tag">Image A</span>
+        </div>
+        <div class="vs-divider">VS</div>
+        <div class="image-card" id="image-b" onclick="selectImage('B')">
+          <div class="image-placeholder" id="placeholder-b">
+            <span class="image-label">B</span>
+          </div>
+          <span class="image-tag">Image B</span>
+        </div>
+      </div>
+
+      <!-- Feedback after selection -->
+      <div class="feedback-panel" id="feedback-panel" style="display:none;">
+        <div class="feedback-icon" id="feedback-icon"></div>
+        <h3 id="feedback-title"></h3>
+        <p id="feedback-explanation"></p>
+        <button class="btn btn-primary" id="next-btn" onclick="nextRound()">Next Round →</button>
+      </div>
+    </main>
+
+    <!-- Game Over Screen -->
+    <div class="game-over" id="game-over" style="display:none;">
+      <h2 class="game-over-title">🎯 Game Complete!</h2>
+      <div class="final-score-display">
+        <span class="final-score" id="final-score">0</span>
+        <span class="final-total">/ 5</span>
+      </div>
+      <p class="score-message" id="score-message"></p>
+      <a href="quiz.html" class="btn btn-primary btn-glow">Continue to Quiz →</a>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

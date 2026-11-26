@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Dashboard | Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="matrix-bg"></canvas>
+
+  <div class="page-container">
+    <!-- Login Screen -->
+    <div class="admin-login" id="login-screen">
+      <div class="login-card">
+        <div class="login-icon">🔒</div>
+        <h1 class="login-title">Team Dashboard</h1>
+        <p class="login-subtitle">Enter the team password to access visitor data</p>
+        <form id="login-form">
+          <div class="form-group">
+            <input type="password" id="admin-password" placeholder="Enter team password..." class="form-input" required autofocus>
+          </div>
+          <button type="submit" class="btn btn-primary">Unlock 🔓</button>
+          <p class="login-error" id="login-error" style="display:none;">❌ Incorrect password. Try again.</p>
+        </form>
+        <a href="index.html" class="back-link" style="margin-top: 20px; display: inline-block;">← Back to Home</a>
+      </div>
+    </div>
+
+    <!-- Dashboard (shown after login) -->
+    <div class="admin-dashboard" id="dashboard" style="display:none;">
+      <header class="game-header">
+        <a href="index.html" class="back-link">← Home</a>
+        <h1 class="page-title">📊 Team Dashboard</h1>
+        <div class="header-actions">
+          <button class="btn btn-secondary btn-sm" onclick="exportCSV()">📥 Export CSV</button>
+          <button class="btn btn-secondary btn-sm" onclick="refreshData()">🔄 Refresh</button>
+          <button class="btn btn-secondary btn-sm" onclick="logout()">🚪 Logout</button>
+        </div>
+      </header>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value" id="stat-visitors">0</div>
+          <div class="stat-label">Total Visitors</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🖼️</div>
+          <div class="stat-value" id="stat-avg-game">0%</div>
+          <div class="stat-label">Avg Game Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">❓</div>
+          <div class="stat-value" id="stat-avg-quiz">0%</div>
+          <div class="stat-label">Avg Quiz Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="stat-avg-rating">0</div>
+          <div class="stat-label">Avg Rating</div>
+        </div>
+      </div>
+
+      <!-- Responses Table -->
+      <section class="responses-section">
+        <h2 class="section-title">📋 All Responses</h2>
+        <div class="table-container">
+          <table class="data-table" id="responses-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Game</th>
+                <th>Quiz</th>
+                <th>Rating</th>
+                <th>Feedback</th>
+                <th>Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+            </tbody>
+          </table>
+          <p class="no-data" id="no-data" style="display:none;">No responses yet. Share the QR code and wait for visitors!</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/data-store.js"></script>
+  <script>
+    // ─── Login ───────────────────────────────────────────────────
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('admin-password').value;
+      
+      if (DataStore.verifyPassword(pwd)) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        loadData();
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+        document.getElementById('admin-password').value = '';
+        document.getElementById('admin-password').focus();
+      }
+    });
+
+    // ─── Load & Render Data ──────────────────────────────────────
+    function loadData() {
+      const data = DataStore.getAll();
+      renderDashboard(data);
+    }
+
+    function renderDashboard(data) {
+      const total = data.length;
+      const avgGame = total > 0 ? Math.round(data.reduce((s, d) => s + (d.gameScore / d.totalRounds) * 100, 0) / total) : 0;
+      const avgQuiz = total > 0 ? Math.round(data.reduce((s, d) => s + (d.quizScore / d.totalQuestions) * 100, 0) / total) : 0;
+      const ratedEntries = data.filter(d => d.rating > 0);
+      const avgRating = ratedEntries.length > 0 ? (ratedEntries.reduce((s, d) => s + d.rating, 0) / ratedEntries.length).toFixed(1) : '—';
+
+      document.getElementById('stat-visitors').textContent = total;
+      document.getElementById('stat-avg-game').textContent = avgGame + '%';
+      document.getElementById('stat-avg-quiz').textContent = avgQuiz + '%';
+      document.getElementById('stat-avg-rating').textContent = avgRating + (ratedEntries.length > 0 ? ' ★' : '');
+
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '';
+
+      if (data.length === 0) {
+        document.getElementById('no-data').style.display = 'block';
+        return;
+      }
+      document.getElementById('no-data').style.display = 'none';
+
+      const sorted = [...data].reverse();
+      sorted.forEach((entry, i) => {
+        const tr = document.createElement('tr');
+        const time = new Date(entry.timestamp);
+        const timeStr = time.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ' ' +
+                        time.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        const stars = entry.rating > 0 ? '★'.repeat(entry.rating) + '☆'.repeat(5 - entry.rating) : '—';
+
+        tr.innerHTML = `
+          <td>${sorted.length - i}</td>
+          <td style="color:var(--text-primary)">${escapeHtml(entry.visitorName)}</td>
+          <td>${entry.gameScore}/${entry.totalRounds}</td>
+          <td>${entry.quizScore}/${entry.totalQuestions}</td>
+          <td style="color:var(--accent-yellow)">${stars}</td>
+          <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(entry.feedback)}">${escapeHtml(entry.feedback) || '—'}</td>
+          <td style="font-size:0.8rem">${timeStr}</td>
+          <td><button class="delete-btn" onclick="deleteEntry('${entry.id}')">🗑️</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ─── Actions ─────────────────────────────────────────────────
+    function deleteEntry(id) {
+      if (!confirm('Delete this response?')) return;
+      DataStore.deleteEntry(id);
+      loadData();
+    }
+
+    function exportCSV() {
+      DataStore.downloadCSV();
+    }
+
+    function refreshData() {
+      loadData();
+    }
+
+    function logout() {
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+      document.getElementById('admin-password').value = '';
+      document.getElementById('login-error').style.display = 'none';
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

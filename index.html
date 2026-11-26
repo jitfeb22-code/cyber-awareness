@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Awareness | SCMS Awareness Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Matrix Rain Background -->
+  <canvas id="matrix-bg"></canvas>
+
+  <div class="page-container">
+    <!-- Header with School Logo -->
+    <header class="main-header">
+      <div class="school-badge">
+        <div class="school-logo">
+          <img src="images/school-logo.jpg" alt="SCMS Logo" style="width:75px;height:75px;border-radius:50%;object-fit:cover;border:2px solid #00e5ff;">
+        </div>
+        <div class="school-info">
+          <h3 class="school-name">Satish Chandra Memorial School</h3>
+          <p class="club-name">🛡️ Awareness Club</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero-section">
+      <div class="glitch-container">
+        <h1 class="hero-title glitch" data-text="REAL OR FAKE?">REAL OR FAKE?</h1>
+      </div>
+      <p class="hero-subtitle">Can you tell the difference between <span class="highlight-cyan">real</span> and <span class="highlight-purple">AI-generated</span> images?</p>
+      <p class="hero-description">
+        Test your skills, learn about cyber threats, and discover how to stay safe online.
+        <br>A project by the <strong>Awareness Club</strong>, Satish Chandra Memorial School, Chakdaha.
+      </p>
+
+      <div class="cta-buttons">
+        <a href="game.html" class="btn btn-primary btn-glow">
+          <span class="btn-icon">🎮</span> Start the Challenge
+        </a>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🖼️</div>
+          <h3>Spot the Fake</h3>
+          <p>5 rounds of real vs AI-generated images</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">❓</div>
+          <h3>Cyber Quiz</h3>
+          <p>Test your cyber security knowledge</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Stay Safe</h3>
+          <p>Learn how to protect yourself online</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- QR Code Section -->
+    <section class="qr-section">
+      <h2 class="section-title">📱 Scan to Play</h2>
+      <div id="qr-code" class="qr-code-box"></div>
+      <p class="qr-hint">Share this QR code so others can try the challenge!</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <p>Made with 💚 by the <strong>Awareness Club</strong> — Satish Chandra Memorial School, Chakdaha</p>
+      <a href="admin.html" class="admin-link">🔒 Team Dashboard</a>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
