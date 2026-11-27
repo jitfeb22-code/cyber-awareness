@@ -483,6 +483,81 @@ a:hover {
   z-index: 2;
 }
 
+.highres-game-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.zoom-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(10, 14, 23, 0.85);
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  z-index: 3;
+  transition: var(--transition);
+}
+
+.zoom-btn:hover {
+  background: var(--accent-cyan);
+  color: #0a0e17;
+}
+
+.zoom-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.92);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.zoom-modal-content {
+  position: relative;
+  max-width: 92vw;
+  max-height: 90vh;
+  text-align: center;
+}
+
+.zoom-modal-content img {
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: var(--radius);
+  border: 2px solid var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.zoom-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-cyan);
+  background: var(--bg-card);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.zoom-caption {
+  margin-top: 10px;
+  color: var(--accent-cyan);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+}
+
 .image-tag {
   display: block;
   margin-top: 10px;

@@ -1,140 +1,172 @@
 // ═══════════════════════════════════════════════════════════════
-//  GAME.JS - Real or Fake image game logic
+//  GAME.JS - Real or Fake image game (High-Resolution Photos)
+//  Shuffles round order AND swaps Image A/B randomly every play!
 // ═══════════════════════════════════════════════════════════════
 
-/*
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  HOW TO ADD YOUR OWN IMAGES:                                ║
-  ║                                                              ║
-  ║  1. Put your images in the public/images/ folder             ║
-  ║  2. In each round below, change:                             ║
-  ║     imageA.style  →  imageA.src = '/images/your-image.jpg'  ║
-  ║     imageB.style  →  imageB.src = '/images/your-image.jpg'  ║
-  ║                                                              ║
-  ║  3. Set 'real' to 'A' or 'B' (whichever is the real image) ║
-  ╚══════════════════════════════════════════════════════════════╝
-*/
-
-// ─── Game Data: 5 Rounds ────────────────────────────────────────
-// Each round has two images, which one is "real", and an explanation.
-// Images use CSS gradients as placeholders — replace with actual image paths!
-
-const rounds = [
+const roundBank = [
   {
-    title: 'Round 1: The Portrait',
-    imageA: {
-      // Replace gradient with: background: "url('/images/round1-a.jpg') center/cover"
-      background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
-      overlay: '👤',
-      label: 'Portrait A'
+    title: 'The Park Portrait',
+    realImg: {
+      src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Josh_Liljenquist_smiling_lakeside_portrait_at_Firemen%27s_Park.jpg?width=1200',
+      fallbackBg: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
+      overlay: '👤'
     },
-    imageB: {
-      background: 'linear-gradient(135deg, #2d1b69 0%, #11998e 50%, #38ef7d 100%)',
-      overlay: '👤',
-      label: 'Portrait B'
+    fakeImg: {
+      src: 'round1-fake.jpg',
+      fallbackBg: 'linear-gradient(135deg, #2d1b69 0%, #11998e 50%, #38ef7d 100%)',
+      overlay: '👤'
     },
-    real: 'A',   // ← 'A' or 'B' — which image is real?
-    explanation: 'AI-generated faces often have subtle flaws: asymmetric ears, blurry backgrounds, weird teeth, or unusual skin textures. Look closely at details that AI tends to get wrong!'
+    explanation: 'AI-generated faces often have overly smooth, airbrushed skin, overly uniform lighting/teeth, and synthetic background bokeh. Real photos show natural skin texture and candid lighting.'
   },
   {
-    title: 'Round 2: The Landscape',
-    imageA: {
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-      overlay: '🏔️',
-      label: 'Landscape A'
+    title: 'The Mountain Lake',
+    realImg: {
+      src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Hood_reflected_in_Mirror_Lake,_Oregon.jpg?width=1200',
+      fallbackBg: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      overlay: '🏔️'
     },
-    imageB: {
-      background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-      overlay: '🏔️',
-      label: 'Landscape B'
+    fakeImg: {
+      src: 'round2-fake.jpg',
+      fallbackBg: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+      overlay: '🏔️'
     },
-    real: 'B',
-    explanation: 'AI landscapes may have impossible physics — water flowing uphill, trees with no shadows, or structures that defy gravity. Check for logical consistency!'
+    explanation: 'AI landscapes often look hyper-polished like an HDR painting, with exaggerated symmetry and overly dramatic colors. Real nature photos have natural atmospheric haze and imperfections.'
   },
   {
-    title: 'Round 3: The Food',
-    imageA: {
-      background: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-      overlay: '🍕',
-      label: 'Food Photo A'
+    title: 'The Pepperoni Pizza',
+    realImg: {
+      src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pepperoni_pizza.jpg?width=1200',
+      fallbackBg: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+      overlay: '🍕'
     },
-    imageB: {
-      background: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
-      overlay: '🍕',
-      label: 'Food Photo B'
+    fakeImg: {
+      src: 'round3-fake.jpg',
+      fallbackBg: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+      overlay: '🍕'
     },
-    real: 'A',
-    explanation: 'AI-generated food images often have melting utensils, extra fingers holding items, or text on labels that makes no sense. Zoom into small details!'
+    explanation: 'AI-generated food photos often look too glossy and studio-perfect, with weirdly uniform toppings or melted textures. Zoom in to inspect the crust and cheese!'
   },
   {
-    title: 'Round 4: The Animal',
-    imageA: {
-      background: 'linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)',
-      overlay: '🐱',
-      label: 'Animal A'
+    title: 'The Orange Tabby Cat',
+    realImg: {
+      src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Orange_Tabby_Cat_sitting_on_a_couch.jpg?width=1200',
+      fallbackBg: 'linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)',
+      overlay: '🐱'
     },
-    imageB: {
-      background: 'linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)',
-      overlay: '🐱',
-      label: 'Animal B'
+    fakeImg: {
+      src: 'round4-fake.jpg',
+      fallbackBg: 'linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)',
+      overlay: '🐱'
     },
-    real: 'B',
-    explanation: 'AI animals may have the wrong number of legs, distorted paws, or fur patterns that blend unnaturally into the background. Nature has consistent patterns!'
+    explanation: 'AI animal photos often feature ultra-symmetrical eyes, idealized studio lighting, and fur or fabric patterns that blend unnaturally. Real pet photos have candid indoor lighting.'
   },
   {
-    title: 'Round 5: The City',
-    imageA: {
-      background: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
-      overlay: '🏙️',
-      label: 'City A'
+    title: 'The Neon City Street',
+    realImg: {
+      src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Neon-street-in-Tokyo-Japan.jpg?width=1200',
+      fallbackBg: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+      overlay: '🏙️'
     },
-    imageB: {
-      background: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)',
-      overlay: '🏙️',
-      label: 'City B'
+    fakeImg: {
+      src: 'round5-fake.jpg',
+      fallbackBg: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)',
+      overlay: '🏙️'
     },
-    real: 'A',
-    explanation: 'AI cityscapes often have buildings with impossible architecture, signs with gibberish text, and cars that morph into each other. Look for readable text and structural logic!'
+    explanation: 'Zoom into the signs and license plates! Real city photos have readable street signs, whereas AI cityscapes often turn small text into gibberish.'
   }
 ];
+
+// ─── Shuffle & randomize A vs B every play ───────────────────────
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const rounds = shuffleArray(roundBank).map((item, idx) => {
+  const realOnA = Math.random() < 0.5;
+  return {
+    title: `Round ${idx + 1}: ${item.title}`,
+    imageA: realOnA ? item.realImg : item.fakeImg,
+    imageB: realOnA ? item.fakeImg : item.realImg,
+    real: realOnA ? 'A' : 'B',
+    explanation: item.explanation
+  };
+});
 
 // ─── Game State ──────────────────────────────────────────────────
 let currentRound = 0;
 let score = 0;
 let isLocked = false;
 
-// ─── Initialize ──────────────────────────────────────────────────
+// ─── Render single image card (high-res <img> + fallback) ────────
+function renderImageSlot(containerEl, imgData, labelText) {
+  containerEl.innerHTML = '';
+  if (imgData.src) {
+    containerEl.style.background = '#0a0e17';
+    const img = document.createElement('img');
+    img.src = imgData.src;
+    img.alt = labelText;
+    img.className = 'highres-game-img';
+    img.loading = 'eager';
+    img.onerror = () => {
+      containerEl.style.background = imgData.fallbackBg;
+      containerEl.innerHTML = `<span class="image-label" style="font-size:4rem">${imgData.overlay}</span>`;
+    };
+    containerEl.appendChild(img);
+
+    const zoomBtn = document.createElement('button');
+    zoomBtn.type = 'button';
+    zoomBtn.className = 'zoom-btn';
+    zoomBtn.textContent = '🔍 Zoom';
+    zoomBtn.onclick = (e) => {
+      e.stopPropagation();
+      openZoomModal(imgData.src, labelText);
+    };
+    containerEl.appendChild(zoomBtn);
+  } else {
+    containerEl.style.background = imgData.fallbackBg;
+    containerEl.innerHTML = `<span class="image-label" style="font-size:4rem">${imgData.overlay}</span>`;
+  }
+}
+
+function openZoomModal(src, caption) {
+  const modal = document.getElementById('zoom-modal');
+  if (!modal) return;
+  document.getElementById('zoom-modal-img').src = src;
+  document.getElementById('zoom-modal-caption').textContent = caption;
+  modal.style.display = 'flex';
+}
+
+function closeZoomModal() {
+  const modal = document.getElementById('zoom-modal');
+  if (modal) modal.style.display = 'none';
+}
+
+// ─── Initialize Round ────────────────────────────────────────────
 function initRound() {
   const round = rounds[currentRound];
-  
-  // Update progress
-  const pct = ((currentRound) / rounds.length) * 100;
+
+  const pct = (currentRound / rounds.length) * 100;
   document.getElementById('progress-bar').style.width = pct + '%';
   document.getElementById('progress-text').textContent = `Round ${currentRound + 1} of ${rounds.length}`;
   document.getElementById('current-score').textContent = score;
   document.getElementById('total-rounds').textContent = rounds.length;
 
-  // Update instruction
-  document.getElementById('game-instruction').innerHTML = 
+  document.getElementById('game-instruction').innerHTML =
     `<span style="color:var(--accent-purple)">${round.title}</span><br>Which image is <span class="highlight-cyan">REAL</span>?`;
 
-  // Set images
-  const placeholderA = document.getElementById('placeholder-a');
-  const placeholderB = document.getElementById('placeholder-b');
-  
-  placeholderA.style.background = round.imageA.background;
-  placeholderA.innerHTML = `<span class="image-label" style="font-size:4rem">${round.imageA.overlay}</span>`;
-  
-  placeholderB.style.background = round.imageB.background;
-  placeholderB.innerHTML = `<span class="image-label" style="font-size:4rem">${round.imageB.overlay}</span>`;
+  renderImageSlot(document.getElementById('placeholder-a'), round.imageA, 'Image A');
+  renderImageSlot(document.getElementById('placeholder-b'), round.imageB, 'Image B');
 
-  // Reset card styles
   document.getElementById('image-a').className = 'image-card';
   document.getElementById('image-b').className = 'image-card';
-  document.querySelector('.image-card:first-child .image-tag').textContent = round.imageA.label;
-  document.querySelector('.image-card:last-child .image-tag').textContent = round.imageB.label;
+  document.querySelector('#image-a .image-tag').textContent = 'Image A';
+  document.querySelector('#image-b .image-tag').textContent = 'Image B';
 
-  // Hide feedback
   document.getElementById('feedback-panel').style.display = 'none';
   document.getElementById('images-container').style.display = 'flex';
 
@@ -151,10 +183,9 @@ function selectImage(choice) {
 
   if (isCorrect) score++;
 
-  // Visual feedback on cards
   const cardA = document.getElementById('image-a');
   const cardB = document.getElementById('image-b');
-  
+
   cardA.classList.add('disabled');
   cardB.classList.add('disabled');
 
@@ -166,10 +197,8 @@ function selectImage(choice) {
     if (!isCorrect) cardA.classList.add('correct-answer');
   }
 
-  // Update score display
   document.getElementById('current-score').textContent = score;
 
-  // Show feedback
   const panel = document.getElementById('feedback-panel');
   panel.style.display = 'block';
   document.getElementById('feedback-icon').textContent = isCorrect ? '✅' : '❌';
@@ -177,21 +206,14 @@ function selectImage(choice) {
   document.getElementById('feedback-title').style.color = isCorrect ? 'var(--accent-green)' : 'var(--accent-red)';
   document.getElementById('feedback-explanation').textContent = round.explanation;
 
-  // Update button text
   const nextBtn = document.getElementById('next-btn');
-  if (currentRound >= rounds.length - 1) {
-    nextBtn.textContent = 'See Your Score →';
-  } else {
-    nextBtn.textContent = 'Next Round →';
-  }
+  nextBtn.textContent = currentRound >= rounds.length - 1 ? 'See Your Score →' : 'Next Round →';
 }
 
 // ─── Next Round ──────────────────────────────────────────────────
 function nextRound() {
   currentRound++;
-
   if (currentRound >= rounds.length) {
-    // Game over
     showGameOver();
   } else {
     initRound();
@@ -207,7 +229,6 @@ function showGameOver() {
   gameOver.style.display = 'block';
   document.getElementById('final-score').textContent = score;
 
-  // Score message
   const pct = (score / rounds.length) * 100;
   let msg = '';
   if (pct === 100) msg = '🏆 Perfect score! You have an incredible eye for detail!';
@@ -215,13 +236,10 @@ function showGameOver() {
   else if (pct >= 60) msg = '👍 Good job! But AI is getting better — keep practicing!';
   else if (pct >= 40) msg = '😐 Not bad, but deepfakes fooled you a few times.';
   else msg = '😬 AI technology has advanced a lot! Learn the signs in our quiz.';
-  
-  document.getElementById('score-message').textContent = msg;
 
-  // Update progress bar to 100%
+  document.getElementById('score-message').textContent = msg;
   document.getElementById('progress-bar').style.width = '100%';
 
-  // Save game score for the awareness page
   sessionStorage.setItem('gameScore', score);
   sessionStorage.setItem('totalRounds', rounds.length);
 }
